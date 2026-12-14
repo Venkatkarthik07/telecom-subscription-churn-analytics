@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telecom Subscription &amp; Churn Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Telecom Subscription &amp; Churn Analytics</h1>
+        <p>Interactive retention, MRR, ARPU, and high-churn cohort drill-through</p>
+      </div>
+      <button id="reset-filters" type="button" class="btn-reset">Reset Filters</button>
+    </header>
+
+    <section class="slicers-bar card">
+      <label>Segment
+        <select id="filter-segment">
+          {% for opt in slicers.segments %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Plan Tier
+        <select id="filter-plan">
+          {% for opt in slicers.plan_tiers %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Contract Type
+        <select id="filter-contract">
+          {% for opt in slicers.contract_types %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Tenure Cohort
+        <select id="filter-cohort">
+          {% for opt in slicers.tenure_cohorts %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Payment Method
+        <select id="filter-payment">
+          {% for opt in slicers.payment_methods %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+        </select>
+      </label>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-label">Subscribers</span><strong id="kpi-total" class="kpi-value">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Churn Rate</span><strong id="kpi-churn" class="kpi-value">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Active MRR</span><strong id="kpi-mrr" class="kpi-value">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">ARPU</span><strong id="kpi-arpu" class="kpi-value">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Avg Tenure</span><strong id="kpi-tenure" class="kpi-value">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Avg CLV</span><strong id="kpi-clv" class="kpi-value">-</strong></div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2>Churn Rate &amp; MRR by Plan Tier</h2>
+        <div id="plan-bars" class="bar-list"></div>
+      </article>
+      <article class="card">
+        <h2>Contract &amp; Tenure Cohort Churn</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Contract</th><th>Cohort</th><th>Subs</th><th>Churn %</th><th>Avg CLV</th></tr>
+            </thead>
+            <tbody id="cohort-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>High-Churn Risk Subscribers (Month-to-Month &amp; High Support Tickets / Early Tenure)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Customer ID</th><th>Segment</th><th>Plan</th><th>Contract</th><th>Tenure (mo)</th><th>Charge</th><th>Tickets</th><th>Status</th></tr>
+          </thead>
+          <tbody id="risk-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
